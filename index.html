@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vineeth Prathapachandra Kaimal — Technical Leader in Power Integrity, Advanced Packaging & SoC PDN Sign-off. 14+ years at Nokia, Qualcomm, ANSYS.">
+    <title>Vineeth Kaimal · Power Integrity Technical Leader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-0: #06090f;
+            --bg-1: #0b1121;
+            --bg-card: #101828;
+            --bg-card-hover: #162035;
+            --accent: #4a90e8;
+            --accent-2: #06b6d4;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-amber: #f59e0b;
+            --text-1: #f1f5f9;
+            --text-2: #94a3b8;
+            --text-3: #4b5e7a;
+            --border: rgba(255,255,255,0.06);
+            --border-lit: rgba(74,144,232,0.25);
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-0);
+            color: var(--text-1);
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ── NOISE TEXTURE ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top:0; width:100%; z-index:100;
+            padding: 0.9rem 2.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(6,9,15,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-weight: 700; font-size: 1rem; letter-spacing: 0.08em;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .nav-links { display:flex; gap:2rem; list-style:none; }
+        .nav-links a {
+            color: var(--text-2); text-decoration:none;
+            font-size: 0.85rem; font-weight:500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-1); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 7rem 2rem 5rem;
+            position: relative;
+        }
+
+        /* Glow blobs */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 30%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 900px; height: 600px;
+            background: radial-gradient(ellipse, rgba(74,144,232,0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 860px; width: 100%;
+            text-align: center; position: relative; z-index: 1;
+        }
+
+        .hero-chip {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.25);
+            border-radius: 2rem;
+            padding: 0.35rem 1rem;
+            font-size: 0.75rem; font-weight: 700;
+            color: var(--accent-green); letter-spacing: 0.08em;
+            text-transform: uppercase; margin-bottom: 2rem;
+        }
+
+        .hero-chip::before {
+            content: '';
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--accent-green);
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%,100% { opacity:1; } 50% { opacity:0.3; }
+        }
+
+        .hero-name {
+            font-size: clamp(2.8rem, 6.5vw, 5rem);
+            font-weight: 700; line-height: 1.05;
+            letter-spacing: -0.025em; margin-bottom: 1.25rem;
+        }
+
+        .hero-name .gradient {
+            background: linear-gradient(120deg, #4a90e8 0%, #06b6d4 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-headline {
+            font-size: 1.1rem; color: var(--text-2);
+            font-weight: 400; margin-bottom: 1.5rem;
+        }
+
+        .hero-tags {
+            display: flex; flex-wrap: wrap;
+            justify-content: center; gap: 0.6rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.78rem; color: var(--text-2); font-weight: 500;
+        }
+
+        .hero-location {
+            display: flex; align-items: center;
+            justify-content: center; gap: 0.4rem;
+            color: var(--text-3); font-size: 0.875rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-row {
+            display: flex; gap: 0.75rem;
+            justify-content: center; flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 0.75rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600; font-size: 0.88rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #4a90e8, #3576d4);
+            color: white;
+        }
+        .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(74,144,232,0.35); }
+
+        .btn-outline {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-1);
+        }
+        .btn-outline:hover { border-color: var(--border-lit); transform: translateY(-2px); }
+
+        .scroll-hint {
+            position: absolute; bottom: 2.5rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center;
+            gap: 0.4rem; color: var(--text-3); font-size: 0.7rem;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(7px); }
+        }
+
+        /* ── SECTION CHROME ── */
+        section { padding: 5.5rem 2rem; position: relative; }
+        section:nth-child(even) { background: var(--bg-1); }
+
+        .wrap { max-width: 960px; margin: 0 auto; }
+
+        .sec-eyebrow {
+            font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 0.5rem;
+        }
+
+        .sec-title {
+            font-size: 1.9rem; font-weight: 700;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ── ABOUT ── */
+        .about-layout {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3.5rem; align-items: start;
+        }
+
+        .about-text {
+            color: var(--text-2); font-size: 0.97rem; line-height: 1.85;
+        }
+
+        .about-text strong { color: var(--text-1); }
+
+        .about-text p + p { margin-top: 1.1rem; }
+
+        .kpi-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+        }
+
+        .kpi {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.1rem;
+            padding: 1.5rem 1.25rem; text-align: center;
+            transition: border-color 0.2s;
+        }
+
+        .kpi:hover { border-color: var(--border-lit); }
+
+        .kpi-val {
+            font-size: 2.25rem; font-weight: 700;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+
+        .kpi-lbl {
+            font-size: 0.75rem; color: var(--text-3);
+            margin-top: 0.4rem; line-height: 1.4;
+        }
+
+        /* ── TIMELINE ── */
+        .timeline { position: relative; padding-left: 1.75rem; }
+
+        .timeline::before {
+            content: '';
+            position: absolute; left: 0; top: 0.6rem; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent) 0%, transparent 100%);
+        }
+
+        .tl-item { position: relative; margin-bottom: 2.5rem; }
+
+        .tl-dot {
+            position: absolute; left: -2.5rem; top: 0.55rem;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--accent);
+            transition: background 0.3s;
+        }
+
+        .tl-item.now .tl-dot {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 4px rgba(16,185,129,0.15);
+            animation: ring 2s ease-in-out infinite;
+        }
+
+        @keyframes ring {
+            0%,100% { box-shadow: 0 0 0 4px rgba(16,185,129,0.15); }
+            50% { box-shadow: 0 0 0 8px rgba(16,185,129,0.05); }
+        }
+
+        .exp-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem; padding: 1.75rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .exp-card:hover {
+            border-color: var(--border-lit);
+            transform: translateX(4px);
+        }
+
+        .exp-top {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; flex-wrap: wrap; gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-role { font-size: 1.05rem; font-weight: 700; }
+
+        .exp-period {
+            font-size: 0.75rem; color: var(--text-3);
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255,255,255,0.04);
+            padding: 0.2rem 0.7rem; border-radius: 2rem;
+        }
+
+        .exp-co-row { display:flex; align-items:center; gap: 0.5rem; margin-bottom: 0.25rem; flex-wrap: wrap; }
+
+        .co-badge {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            font-size: 0.82rem; font-weight: 700;
+            padding: 0.2rem 0.65rem; border-radius: 0.4rem;
+        }
+
+        .co-nokia  { background: rgba(0,90,255,0.1);   color: #5a9ffb; }
+        .co-qcom   { background: rgba(50,83,220,0.1);  color: #8099f8; }
+        .co-inv    { background: rgba(139,92,246,0.1); color: #b097f9; }
+        .co-ansys  { background: rgba(255,184,28,0.1); color: #fbbf24; }
+
+        .exp-sub {
+            font-size: 0.78rem; color: var(--text-3);
+            font-style: italic; margin-bottom: 1.1rem;
+        }
+
+        .exp-ul { list-style:none; display:flex; flex-direction:column; gap:0.55rem; }
+
+        .exp-ul li {
+            color: var(--text-2); font-size: 0.88rem;
+            padding-left: 1.2rem; position: relative; line-height: 1.65;
+        }
+
+        .exp-ul li::before {
+            content: '▸'; position: absolute; left: 0;
+            color: var(--accent); font-size: 0.65rem; top: 0.28rem;
+        }
+
+        .exp-ul li strong { color: var(--text-1); }
+
+        /* ── SKILLS ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .sk-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem; padding: 1.5rem;
+            transition: border-color 0.2s;
+        }
+
+        .sk-card:hover { border-color: var(--border-lit); }
+
+        .sk-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+
+        .sk-name {
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+
+        .badges { display:flex; flex-wrap:wrap; gap:0.45rem; }
+
+        .badge {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            border-radius: 0.4rem;
+            padding: 0.22rem 0.6rem;
+            font-size: 0.76rem; color: var(--text-2); font-weight:500;
+        }
+
+        /* ── EDUCATION ── */
+        .edu-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem; margin-bottom: 3rem;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem; padding: 1.75rem;
+            transition: border-color 0.2s;
+        }
+
+        .edu-card:hover { border-color: var(--border-lit); }
+
+        .edu-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+        .edu-deg { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+
+        .edu-school {
+            font-size: 0.875rem; font-weight: 600;
+            color: var(--accent-2); margin-bottom: 0.5rem;
+        }
+
+        .edu-meta { font-size: 0.78rem; color: var(--text-3); }
+
+        .lang-row { display:flex; flex-wrap:wrap; gap:0.9rem; }
+
+        .lang-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem; padding: 0.65rem 1.2rem;
+            text-align: center; min-width: 95px;
+        }
+
+        .lang-name { font-weight: 700; font-size: 0.88rem; }
+        .lang-lvl  { font-size: 0.68rem; color: var(--text-3); margin-top: 0.15rem; }
+
+        /* ── RECOMMENDATION ── */
+        .rec-wrap {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 1.25rem; padding: 2.25rem;
+            max-width: 680px;
+        }
+
+        .rec-quote {
+            font-size: 1.05rem; color: var(--text-2);
+            line-height: 1.85; font-style: italic;
+            margin-bottom: 1.5rem; position: relative;
+        }
+
+        .rec-quote::before {
+            content: '\201C';
+            font-size: 4rem; color: var(--accent);
+            opacity: 0.2; position: absolute;
+            top: -1.2rem; left: -0.5rem;
+            font-family: Georgia, serif; line-height: 1;
+        }
+
+        .rec-name { font-weight: 700; font-size: 0.95rem; }
+        .rec-meta { font-size: 0.78rem; color: var(--text-3); margin-top: 0.15rem; }
+
+        .rec-stars {
+            color: var(--accent-amber);
+            font-size: 0.85rem; margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ── CONTACT ── */
+        .contact-grid {
+            display: flex; flex-wrap: wrap; gap: 1rem;
+        }
+
+        .contact-link {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1.1rem;
+            padding: 1rem 1.5rem;
+            display: flex; align-items: center; gap: 0.9rem;
+            text-decoration: none; color: var(--text-1);
+            transition: all 0.2s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--border-lit);
+            transform: translateY(-2px);
+        }
+
+        .c-icon {
+            width: 40px; height: 40px; border-radius: 0.75rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.05rem; flex-shrink: 0;
+        }
+
+        .c-lbl { font-size: 0.7rem; color: var(--text-3); }
+        .c-val { font-weight: 600; font-size: 0.88rem; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg-1);
+            border-top: 1px solid var(--border);
+            padding: 2rem; text-align: center;
+            color: var(--text-3); font-size: 0.78rem;
+        }
+
+        /* ── FADE-IN ANIMATION ── */
+        .fade-in { opacity:0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+        .fade-in.visible { opacity:1; transform: translateY(0); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 720px) {
+            .about-layout { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero-name { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+    <div class="nav-logo">VPK</div>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-chip">Open to opportunities</div>
+        <h1 class="hero-name">
+            Vineeth<br>
+            <span class="gradient">Prathapachandra Kaimal</span>
+        </h1>
+        <p class="hero-headline">Technical Leader &mdash; Power Integrity &amp; Advanced Packaging</p>
+        <div class="hero-tags">
+            <span class="hero-tag">Nokia Finland</span>
+            <span class="hero-tag">Ex-Qualcomm · 7 yrs</span>
+            <span class="hero-tag">Ex-ANSYS Apache · 4 yrs</span>
+            <span class="hero-tag">14+ Years Experience</span>
+            <span class="hero-tag">Led 25+ Engineers</span>
+        </div>
+        <div class="hero-location">
+            <i class="fas fa-location-dot" style="color:var(--accent);"></i>
+            Oulu, Finland
+        </div>
+        <div class="cta-row">
+            <a href="https://www.linkedin.com/in/vineeth-kaimal-373707a8/" target="_blank" class="btn btn-blue">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="mailto:vineethkaimal1989@gmail.com" class="btn btn-outline">
+                <i class="fas fa-envelope"></i> Get in Touch
+            </a>
+            <a href="Resume/Vineeth_Technical_Leader.pdf" target="_blank" class="btn btn-outline">
+                <i class="fas fa-file-pdf"></i> Resume
+            </a>
+        </div>
+    </div>
+    <div class="scroll-hint">
+        <span>scroll</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+    <div class="wrap">
+        <div class="sec-eyebrow">About Me</div>
+        <h2 class="sec-title">Engineering at the Intersection of Silicon &amp; System</h2>
+        <div class="about-layout fade-in">
+            <div class="about-text">
+                <p>Results-driven engineering leader with <strong>14+ years of deep expertise</strong> in Power Integrity, Advanced Packaging, SoC PDN sign-off, and Thermal Analysis — spanning every layer from transistor-level Totem simulation to full system-level package thermal programs.</p>
+                <p>At <strong>Qualcomm</strong> I built and led a 25-member global team delivering 6+ concurrent chip sign-off programs across cutting-edge 3lpe, 4ff, 5lpe, and 7ff nodes. At <strong>Nokia</strong>, I now own the technical strategy for system-level power integrity and advanced packaging across high-speed product lines, with a focus on AI-driven automation that directly compresses design cycles.</p>
+                <p>I combine <strong>hands-on technical depth</strong> — 200+ automation scripts, custom EDA tooling, AI-driven package analysis platforms — with the executive influence to align engineering execution with business goals at a global scale.</p>
+            </div>
+            <div class="kpi-grid fade-in">
+                <div class="kpi">
+                    <div class="kpi-val">14+</div>
+                    <div class="kpi-lbl">Years of Experience</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">25+</div>
+                    <div class="kpi-lbl">Engineers Led Globally</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">200+</div>
+                    <div class="kpi-lbl">Automation Scripts Built</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">6+</div>
+                    <div class="kpi-lbl">Concurrent Sign-off Programs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+    <div class="wrap">
+        <div class="sec-eyebrow">Career</div>
+        <h2 class="sec-title">Professional Experience</h2>
+        <div class="timeline">
+
+            <div class="tl-item now fade-in">
+                <div class="tl-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-top">
+                        <div class="exp-role">Technical Leader &mdash; Power Integrity</div>
+                        <div class="exp-period">Dec 2022 &mdash; Present</div>
+                    </div>
+                    <div class="exp-co-row">
+                        <span class="co-badge co-nokia"><i class="fas fa-building"></i> Nokia</span>
+                        <span style="font-size:0.78rem; color:var(--text-3);">Oulu, Finland</span>
+                    </div>
+                    <div class="exp-sub">System-level PI, Advanced Packaging &amp; Thermal Leadership</div>
+                    <ul class="exp-ul">
+                        <li>Define and own the technical strategy for system-level power integrity and package thermal sign-off across high-speed product portfolios.</li>
+                        <li>Architect and lead development of <strong>AI-driven automation platforms</strong> for package ball visualization, layout modification, and ballout optimization — directly reducing design cycle time.</li>
+                        <li>Drive SoC die size optimization from a PI perspective, delivering <strong>measurable silicon area and cost reduction</strong>.</li>
+                        <li>Lead advanced package-level and component thermal analysis programs to proactively mitigate reliability risks.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tl-item fade-in">
+                <div class="tl-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-top">
+                        <div class="exp-role">Staff / Lead / Senior Engineer</div>
+                        <div class="exp-period">Jan 2016 &mdash; Dec 2022</div>
+                    </div>
+                    <div class="exp-co-row">
+                        <span class="co-badge co-qcom"><i class="fas fa-microchip"></i> Qualcomm</span>
+                        <span style="font-size:0.78rem; color:var(--text-3);">7 Years &nbsp;&middot;&nbsp; Team Lead</span>
+                    </div>
+                    <div class="exp-sub">SoC &amp; Hard-Macro PDN Sign-off | Team Lead</div>
+                    <ul class="exp-ul">
+                        <li>Built, mentored, and directed a <strong>25-member global engineering team</strong> delivering 6+ concurrent sign-off programs across 3lpe, 4ff, 5lpe, and 7ff nodes.</li>
+                        <li>Owned end-to-end SoC PDN sign-off strategy; drove early floorplan architecture, padring layout, bump planning, and ESD placement decisions.</li>
+                        <li>Engineered <strong>200+ automation scripts</strong> (Perl/Tcl) and an automated HTML reporting system, unifying sign-off visibility across all hard macros.</li>
+                        <li>Leveraged ANSYS RedHawk, RedHawk-SC, and Cadence Voltus for static/dynamic IR drop, signal EM, and ESD clamp-to-instance validation.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tl-item fade-in">
+                <div class="tl-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-top">
+                        <div class="exp-role">Senior Engineer</div>
+                        <div class="exp-period">Sep 2015 &mdash; Jan 2016</div>
+                    </div>
+                    <div class="exp-co-row">
+                        <span class="co-badge co-inv"><i class="fas fa-gears"></i> INVECAS</span>
+                    </div>
+                    <div class="exp-sub">CAD and Methodology Team</div>
+                    <ul class="exp-ul">
+                        <li>Established internal CAD methodologies and automated PI validation sign-off flows adopted across active production projects.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tl-item fade-in">
+                <div class="tl-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-top">
+                        <div class="exp-role">Applications Engineer</div>
+                        <div class="exp-period">Aug 2011 &mdash; Aug 2015</div>
+                    </div>
+                    <div class="exp-co-row">
+                        <span class="co-badge co-ansys"><i class="fas fa-flask"></i> ANSYS Apache</span>
+                        <span style="font-size:0.78rem; color:var(--text-3);">4 Years &nbsp;&middot;&nbsp; Tier-1 Accounts</span>
+                    </div>
+                    <div class="exp-sub">Technical Interface for Tier-1 Semiconductor Accounts</div>
+                    <ul class="exp-ul">
+                        <li>Served as primary engineering interface for Tier-1 accounts including <strong>Qualcomm, Atheros, and STMicroelectronics</strong>; led flow development, foundry validation, and platform adoption.</li>
+                        <li>Delivered deep-dive technical workshops and custom feature prototyping for RedHawk (SoC) and Totem (Transistor) platforms.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+    <div class="wrap">
+        <div class="sec-eyebrow">Expertise</div>
+        <h2 class="sec-title">Core Competencies</h2>
+        <div class="skills-grid">
+
+            <div class="sk-card fade-in">
+                <div class="sk-icon">⚡</div>
+                <div class="sk-name" style="color:var(--accent);">Power Integrity</div>
+                <div class="badges">
+                    <span class="badge">SoC PDN Sign-off</span>
+                    <span class="badge">IR Drop Analysis</span>
+                    <span class="badge">Signal EM</span>
+                    <span class="badge">ESD Validation</span>
+                    <span class="badge">Static / Dynamic PI</span>
+                    <span class="badge">Padring Layout</span>
+                    <span class="badge">Bump Planning</span>
+                    <span class="badge">Floorplan Architecture</span>
+                </div>
+            </div>
+
+            <div class="sk-card fade-in">
+                <div class="sk-icon">📦</div>
+                <div class="sk-name" style="color:var(--accent-2);">Advanced Packaging &amp; Thermal</div>
+                <div class="badges">
+                    <span class="badge">Package Thermal Analysis</span>
+                    <span class="badge">Ballout Optimization</span>
+                    <span class="badge">Ball Visualization</span>
+                    <span class="badge">IC Packaging</span>
+                    <span class="badge">Thermal Sign-off</span>
+                    <span class="badge">Reliability Analysis</span>
+                </div>
+            </div>
+
+            <div class="sk-card fade-in">
+                <div class="sk-icon">🔧</div>
+                <div class="sk-name" style="color:var(--accent-green);">EDA Tools</div>
+                <div class="badges">
+                    <span class="badge">ANSYS RedHawk</span>
+                    <span class="badge">RedHawk-SC (RHSC)</span>
+                    <span class="badge">Totem</span>
+                    <span class="badge">Cadence Voltus</span>
+                    <span class="badge">Grid Prototyping System</span>
+                </div>
+            </div>
+
+            <div class="sk-card fade-in">
+                <div class="sk-icon">💻</div>
+                <div class="sk-name" style="color:var(--accent-purple);">Automation &amp; Scripting</div>
+                <div class="badges">
+                    <span class="badge">Python</span>
+                    <span class="badge">Perl</span>
+                    <span class="badge">Tcl</span>
+                    <span class="badge">Shell Scripting</span>
+                    <span class="badge">HTML / CSS</span>
+                    <span class="badge">jQuery</span>
+                    <span class="badge">AI-driven Tooling</span>
+                </div>
+            </div>
+
+            <div class="sk-card fade-in">
+                <div class="sk-icon">👥</div>
+                <div class="sk-name" style="color:var(--accent-amber);">Leadership &amp; Strategy</div>
+                <div class="badges">
+                    <span class="badge">Global Team Direction</span>
+                    <span class="badge">Technical Strategy</span>
+                    <span class="badge">Roadmap Ownership</span>
+                    <span class="badge">Cross-functional Teams</span>
+                    <span class="badge">Stakeholder Management</span>
+                    <span class="badge">CAD Methodology</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+    <div class="wrap">
+        <div class="sec-eyebrow">Academic Background</div>
+        <h2 class="sec-title">Education</h2>
+        <div class="edu-row fade-in">
+            <div class="edu-card">
+                <div class="edu-icon">🎓</div>
+                <div class="edu-deg">B.E. (Hons) Electrical &amp; Electronics Engineering</div>
+                <div class="edu-school">BITS Pilani, K.K. Birla Goa Campus</div>
+                <div class="edu-meta">2007 &ndash; 2011 &nbsp;&middot;&nbsp; CGPA: 7.26 / 10</div>
+            </div>
+            <div class="edu-card">
+                <div class="edu-icon">📚</div>
+                <div class="edu-deg">Higher Secondary (+2)</div>
+                <div class="edu-school">H.S.E, Kerala</div>
+                <div class="edu-meta">2007 &nbsp;&middot;&nbsp; <strong style="color:var(--accent-green);">600 / 600 &mdash; Perfect Score</strong></div>
+            </div>
+        </div>
+
+        <div class="sec-eyebrow" style="margin-top:0.5rem; margin-bottom:1rem;">Languages</div>
+        <div class="lang-row fade-in">
+            <div class="lang-pill"><div class="lang-name">English</div><div class="lang-lvl">Professional</div></div>
+            <div class="lang-pill"><div class="lang-name">Malayalam</div><div class="lang-lvl">Native</div></div>
+            <div class="lang-pill"><div class="lang-name">Finnish</div><div class="lang-lvl">Learning</div></div>
+            <div class="lang-pill"><div class="lang-name">Tamil</div><div class="lang-lvl">Elementary</div></div>
+            <div class="lang-pill"><div class="lang-name">Hindi</div><div class="lang-lvl">Elementary</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ── RECOMMENDATION ── -->
+<section id="recommendations">
+    <div class="wrap">
+        <div class="sec-eyebrow">Endorsements</div>
+        <h2 class="sec-title">What Colleagues Say</h2>
+        <div class="rec-wrap fade-in">
+            <div class="rec-stars">★★★★★</div>
+            <div class="rec-quote">
+                Vineeth is a standout talent with a deep technical understanding of Power Integrity Signoff.
+                Having collaborated closely for over 8 years at Qualcomm, I&rsquo;ve seen first-hand that he excels
+                equally as a team member or a leader &mdash; someone who brings both technical depth and genuine
+                team spirit to every challenge.
+            </div>
+            <div class="rec-name">Gaurav Jain</div>
+            <div class="rec-meta">Former Colleague &nbsp;&middot;&nbsp; Qualcomm &nbsp;&middot;&nbsp; 8 Years of Collaboration</div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+    <div class="wrap">
+        <div class="sec-eyebrow">Get in Touch</div>
+        <h2 class="sec-title">Contact</h2>
+        <div class="contact-grid fade-in">
+            <a href="mailto:vineethkaimal1989@gmail.com" class="contact-link">
+                <div class="c-icon" style="background:rgba(74,144,232,0.1); color:var(--accent);">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <div class="c-lbl">Email</div>
+                    <div class="c-val">vineethkaimal1989@gmail.com</div>
+                </div>
+            </a>
+            <a href="https://www.linkedin.com/in/vineeth-kaimal-373707a8/" target="_blank" class="contact-link">
+                <div class="c-icon" style="background:rgba(10,102,194,0.15); color:#4a9ef8;">
+                    <i class="fab fa-linkedin"></i>
+                </div>
+                <div>
+                    <div class="c-lbl">LinkedIn</div>
+                    <div class="c-val">linkedin.com/in/vineeth-kaimal</div>
+                </div>
+            </a>
+            <a href="https://github.com/vinchess1989" target="_blank" class="contact-link">
+                <div class="c-icon" style="background:rgba(255,255,255,0.04); color:var(--text-2);">
+                    <i class="fab fa-github"></i>
+                </div>
+                <div>
+                    <div class="c-lbl">GitHub</div>
+                    <div class="c-val">github.com/vinchess1989</div>
+                </div>
+            </a>
+            <div class="contact-link" style="cursor:default;">
+                <div class="c-icon" style="background:rgba(16,185,129,0.1); color:var(--accent-green);">
+                    <i class="fas fa-location-dot"></i>
+                </div>
+                <div>
+                    <div class="c-lbl">Location</div>
+                    <div class="c-val">Oulu, Finland</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Vineeth Prathapachandra Kaimal &nbsp;&middot;&nbsp; Power Integrity Technical Leader &nbsp;&middot;&nbsp; Oulu, Finland</p>
+</footer>
+
+<script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Active nav link highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 120) current = s.id;
+        });
+        navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + current
+                ? 'var(--text-1)' : '';
+        });
+    });
+</script>
+
+</body>
+</html>
